@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maison Berthelot — Traiteur événementiel à Troyes | Mariages, réceptions, entreprises</title>
-<meta name="description" content="Traiteur événementiel à Troyes. Mariages, cocktails, repas d'entreprise, buffets. Cuisine maison, produits de l'Aube, service complet. Devis sur mesure.">
+<meta name="description" content="Traiteur événementiel à Troyes : mariages, réceptions, entreprises. Cuisine de saison, produits de l'Aube, champagnes de la Côte des Bar. Un seul mariage par week-end. Devis sous 48 h, dégustation offerte.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233A1F30'/%3E%3Crect x='18' y='18' width='64' height='64' fill='none' stroke='%23D8B98A' stroke-width='3'/%3E%3Crect x='26' y='26' width='48' height='48' fill='none' stroke='%23D8B98A' stroke-width='1.5' opacity='.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,189 +18,261 @@
   --ivoire:#FAF6EF;
   --blanc:#FFFEFB;
   --encre:#2B1B25;
-  --ligne:rgba(58,31,48,.14);
+  --gris:#7A6B74;
+  --ligne:rgba(58,31,48,.15);
   --font-display:"Cormorant Garamond",serif;
   --font-body:"Karla",sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:var(--font-body);color:var(--encre);background:var(--ivoire);line-height:1.7;font-size:16.5px}
+body{font-family:var(--font-body);color:var(--encre);background:var(--ivoire);line-height:1.7;font-size:16.5px;-webkit-font-smoothing:antialiased}
 a{color:inherit}
+::selection{background:var(--champagne);color:var(--aubergine)}
+img{max-width:100%;display:block}
 .container{max-width:1080px;margin:0 auto;padding:0 24px}
-
-/* ornement — signature */
-.orne{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 22px;color:var(--champagne)}
-.orne::before,.orne::after{content:"";width:52px;height:1px;background:var(--champagne)}
-.orne svg{flex:none}
+.skip{position:absolute;left:-9999px;top:0;background:var(--aubergine);color:var(--ivoire);padding:10px 18px;z-index:100;font-weight:700}
+.skip:focus{left:12px;top:12px}
+a:focus-visible,button:focus-visible{outline:2.5px solid var(--champagne);outline-offset:3px;border-radius:2px}
 
 /* ---------- header ---------- */
-header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--ligne)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
-.brand{font-family:var(--font-display);font-weight:600;font-size:1.5rem;letter-spacing:.02em;text-decoration:none;color:var(--aubergine)}
-.brand small{display:block;font-family:var(--font-body);font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--champagne);font-weight:700;margin-top:-4px}
-.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
-.nav-links a{text-decoration:none;font-size:.9rem;font-weight:600;letter-spacing:.04em;opacity:.75;transition:opacity .2s}
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--ligne)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-family:var(--font-display);font-weight:600;font-size:1.45rem;letter-spacing:.02em;text-decoration:none;color:var(--aubergine)}
+.brand small{display:block;font-family:var(--font-body);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--champagne);font-weight:700;margin-top:-4px}
+.nav-links{display:flex;gap:26px;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;font-size:.88rem;font-weight:600;letter-spacing:.03em;opacity:.75;transition:opacity .2s}
 .nav-links a:hover{opacity:1}
-.nav-cta{background:var(--aubergine);color:var(--ivoire)!important;padding:11px 22px;border-radius:999px;opacity:1!important;transition:background .2s}
+.nav-cta{background:var(--aubergine);color:var(--ivoire)!important;padding:10px 20px;border-radius:999px;opacity:1!important;transition:background .2s}
 .nav-cta:hover{background:var(--aubergine-fonce)}
 .burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
-.burger span{display:block;width:22px;height:2px;background:var(--aubergine);margin:5px 0;border-radius:2px}
+.burger span{display:block;width:22px;height:2px;background:var(--aubergine);margin:5px 0;transition:transform .25s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-/* ---------- hero ---------- */
-.hero{padding:78px 0 84px;text-align:center}
-.hero .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--champagne);display:block;margin-bottom:18px}
-h1{font-family:var(--font-display);font-weight:500;font-size:clamp(2.6rem,5.4vw,4.2rem);line-height:1.08;letter-spacing:-.005em;max-width:18ch;margin:0 auto 20px;color:var(--aubergine)}
+/* ---------- hero asymétrique ---------- */
+.hero{padding:70px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.hero .sur{font-size:.74rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--champagne);display:block;margin-bottom:18px}
+h1{font-family:var(--font-display);font-weight:500;font-size:clamp(2.5rem,5.2vw,4rem);line-height:1.06;color:var(--aubergine);margin-bottom:20px}
 h1 em{font-style:italic}
-.hero .lead{font-size:1.12rem;color:rgba(43,27,37,.7);max-width:530px;margin:0 auto 34px}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;padding:15px 32px;border-radius:999px;font-size:.98rem;letter-spacing:.02em;transition:transform .15s,box-shadow .2s,background .2s;border:none;cursor:pointer;font-family:var(--font-body)}
-.btn-aubergine{background:var(--aubergine);color:var(--ivoire);box-shadow:0 10px 28px rgba(58,31,48,.28)}
+.hero .lead{font-size:1.08rem;color:rgba(43,27,37,.72);max-width:46ch;margin-bottom:30px}
+.hero-ctas{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;padding:15px 30px;border-radius:999px;font-size:.96rem;letter-spacing:.02em;transition:transform .15s,background .2s;border:none;cursor:pointer;font-family:var(--font-body)}
+.btn-aubergine{background:var(--aubergine);color:var(--ivoire);box-shadow:0 10px 26px rgba(58,31,48,.26)}
 .btn-aubergine:hover{transform:translateY(-2px);background:var(--aubergine-fonce)}
-.btn-ligne{background:transparent;color:var(--aubergine);border:1.5px solid var(--ligne)}
-.btn-ligne:hover{border-color:var(--aubergine)}
-.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
-.hero-photo{max-width:900px;margin:0 auto;border-radius:6px 120px 6px 120px;overflow:hidden;aspect-ratio:16/8;box-shadow:0 30px 70px rgba(58,31,48,.25)}
+.lien{font-weight:700;color:var(--aubergine);text-decoration:none;border-bottom:1.5px solid var(--champagne);padding-bottom:2px;font-size:.94rem}
+.lien:hover{color:var(--champagne)}
+.hero-photo{aspect-ratio:4/4.5;overflow:hidden;border-radius:4px 90px 4px 4px;box-shadow:0 24px 60px rgba(58,31,48,.22)}
 .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-bandeau{margin-top:52px;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:20px 0;display:flex;gap:14px 44px;flex-wrap:wrap;font-size:.88rem;color:var(--gris)}
+.hero-bandeau b{color:var(--encre);font-weight:600}
 
 /* ---------- sections ---------- */
-section{padding:88px 0}
-h2{font-family:var(--font-display);font-weight:500;font-size:clamp(2rem,3.6vw,2.8rem);letter-spacing:-.005em;line-height:1.1;margin-bottom:14px;color:var(--aubergine)}
+section{padding:86px 0}
+.kicker{font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--champagne);display:block;margin-bottom:12px}
+h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.1;color:var(--aubergine);margin-bottom:12px}
 h2 em{font-style:italic}
-.section-head{max-width:600px;margin:0 auto 50px;text-align:center}
+.section-head{max-width:600px;margin-bottom:44px}
 .section-head p{color:rgba(43,27,37,.68)}
 
-/* prestations */
-.prestas{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.presta{background:var(--blanc);border:1px solid var(--ligne);border-radius:4px;padding:34px 24px;text-align:center;transition:transform .2s,box-shadow .25s}
-.presta:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(58,31,48,.13)}
-.presta .pict{font-size:1.9rem;margin-bottom:14px}
-.presta h3{font-family:var(--font-display);font-weight:600;font-size:1.35rem;margin-bottom:8px;color:var(--aubergine)}
-.presta p{font-size:.9rem;color:rgba(43,27,37,.66)}
+/* saison — le menu du moment */
+.saison{background:var(--blanc);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.saison-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.saison-intro p{color:rgba(43,27,37,.7);margin-bottom:16px}
+.saison-intro p b{color:var(--encre);font-weight:600}
+.menu-carte{border:1px solid var(--champagne);padding:36px 34px;position:relative;background:var(--ivoire)}
+.menu-carte::before{content:"";position:absolute;inset:6px;border:1px solid rgba(216,185,138,.45);pointer-events:none}
+.menu-carte .mc-titre{font-family:var(--font-display);font-style:italic;font-size:1.15rem;text-align:center;color:var(--gris);margin-bottom:24px}
+.menu-carte .plat{text-align:center;padding:14px 0}
+.menu-carte .plat h4{font-family:var(--font-display);font-weight:600;font-size:1.3rem;color:var(--aubergine)}
+.menu-carte .plat p{font-size:.86rem;color:var(--gris);font-style:italic;font-family:var(--font-display);font-size:1.02rem}
+.menu-carte .div{width:30px;height:1px;background:var(--champagne);margin:6px auto}
+.menu-carte .mc-note{text-align:center;font-size:.78rem;color:var(--gris);margin-top:22px;font-family:var(--font-body)}
 
-/* la carte (menus) */
-.carte{background:var(--aubergine);color:var(--ivoire)}
+/* prestations asymétriques : mariage en vedette */
+.prestas{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch}
+.presta-mariage{background:var(--aubergine);color:var(--ivoire);padding:44px 40px;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between}
+.presta-mariage h3{font-family:var(--font-display);font-weight:500;font-size:2rem;color:var(--champagne-clair);margin-bottom:14px}
+.presta-mariage p{color:rgba(250,246,239,.8);font-size:.96rem;margin-bottom:14px}
+.presta-mariage p b{color:var(--ivoire);font-weight:600}
+.presta-mariage .regle{border-left:2px solid var(--champagne);padding-left:18px;font-family:var(--font-display);font-style:italic;font-size:1.18rem;line-height:1.5;margin:18px 0}
+.presta-cols{display:flex;flex-direction:column;gap:22px}
+.presta-petit{background:var(--blanc);border:1px solid var(--ligne);padding:28px 26px;border-radius:4px;flex:1}
+.presta-petit h3{font-family:var(--font-display);font-weight:600;font-size:1.35rem;color:var(--aubergine);margin-bottom:8px}
+.presta-petit p{font-size:.9rem;color:rgba(43,27,37,.68)}
+
+/* formules */
+.carte{background:var(--aubergine-fonce);color:var(--ivoire)}
 .carte h2,.carte .section-head p{color:var(--ivoire)}
-.carte .section-head p{opacity:.75}
+.carte .section-head p{opacity:.7}
 .menus{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.menu{border:1px solid rgba(216,185,138,.4);border-radius:4px;padding:38px 30px;text-align:center;position:relative;background:rgba(255,255,255,.02)}
-.menu.star{background:rgba(216,185,138,.1);border-color:var(--champagne)}
-.menu .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--champagne);color:var(--aubergine);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:999px}
-.menu h3{font-family:var(--font-display);font-weight:600;font-size:1.6rem;margin-bottom:4px;color:var(--champagne-clair)}
-.menu .prix{font-family:var(--font-display);font-size:2.2rem;font-weight:500;margin:12px 0 4px}
-.menu .prix small{font-size:.95rem;font-family:var(--font-body);opacity:.7}
-.menu ul{list-style:none;margin:22px 0 0;text-align:center;display:flex;flex-direction:column;gap:11px;font-size:.92rem;color:rgba(250,246,239,.85)}
-.menu li::after{content:"";display:block;width:26px;height:1px;background:rgba(216,185,138,.35);margin:11px auto 0}
-.menu li:last-child::after{display:none}
-.carte .note{text-align:center;margin-top:34px;font-size:.9rem;color:rgba(250,246,239,.65);font-style:italic}
+.menu{border:1px solid rgba(216,185,138,.4);border-radius:4px;padding:36px 30px;position:relative;background:rgba(255,255,255,.02)}
+.menu.star{background:rgba(216,185,138,.09);border-color:var(--champagne)}
+.menu .badge{position:absolute;top:-12px;left:30px;background:var(--champagne);color:var(--aubergine);font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:999px}
+.menu h3{font-family:var(--font-display);font-weight:600;font-size:1.55rem;color:var(--champagne-clair)}
+.menu .prix{font-family:var(--font-display);font-size:2.1rem;font-weight:500;margin:10px 0 2px}
+.menu .prix small{font-size:.9rem;font-family:var(--font-body);opacity:.65}
+.menu ul{list-style:none;margin:20px 0 0;display:flex;flex-direction:column;gap:11px;font-size:.9rem;color:rgba(250,246,239,.82)}
+.menu li{padding-left:16px;position:relative}
+.menu li::before{content:"·";position:absolute;left:0;color:var(--champagne)}
+.carte .note{margin-top:32px;font-size:.88rem;color:rgba(250,246,239,.6);font-style:italic;max-width:60ch}
 
-/* galerie */
-.galerie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.galerie-grid figure{position:relative;border-radius:4px;overflow:hidden;margin:0;background:var(--blanc)}
-.galerie-grid figure:nth-child(1){grid-row:span 2;aspect-ratio:3/4.3}
-.galerie-grid figure:not(:nth-child(1)){aspect-ratio:4/3}
-.galerie-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
-.galerie-grid figure:hover img{transform:scale(1.05)}
-.galerie-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(43,22,36,.85));color:var(--ivoire);font-size:.85rem;font-weight:600}
+/* galerie + logistique fusionnées */
+.coulisses-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:44px}
+.coulisses-grid figure{margin:0;overflow:hidden;border-radius:4px;position:relative;background:var(--blanc)}
+.coulisses-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.coulisses-grid figure:hover img{transform:scale(1.04)}
+.coulisses-grid figure:nth-child(1){grid-column:span 5;aspect-ratio:3/3.6}
+.coulisses-grid figure:nth-child(2){grid-column:span 7;aspect-ratio:16/10}
+.coulisses-grid figure:nth-child(3){grid-column:span 7;aspect-ratio:16/10}
+.coulisses-grid figure:nth-child(4){grid-column:span 5;aspect-ratio:3/3.6}
+.coulisses-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:linear-gradient(transparent,rgba(43,22,36,.85));color:var(--ivoire);font-size:.82rem;font-weight:600}
+.logistique{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.log-item{border-top:2px solid var(--champagne);padding-top:16px}
+.log-item h3{font-family:var(--font-display);font-weight:600;font-size:1.25rem;color:var(--aubergine);margin-bottom:6px}
+.log-item p{font-size:.9rem;color:rgba(43,27,37,.68)}
 
-/* méthode */
-.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.etape{background:var(--blanc);border:1px solid var(--ligne);border-radius:4px;padding:34px 28px;text-align:center}
-.etape .num{font-family:var(--font-display);font-style:italic;font-size:2.4rem;color:var(--champagne);line-height:1;display:block;margin-bottom:14px}
-.etape h3{font-family:var(--font-display);font-weight:600;font-size:1.35rem;margin-bottom:8px;color:var(--aubergine)}
-.etape p{font-size:.92rem;color:rgba(43,27,37,.68)}
+/* avis + méthode */
+.deux{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.grand-avis{background:var(--blanc);border:1px solid var(--ligne);padding:36px 34px;border-radius:4px}
+.grand-avis .stars{color:var(--champagne);letter-spacing:3px;margin-bottom:16px}
+.grand-avis blockquote{font-family:var(--font-display);font-style:italic;font-size:1.4rem;line-height:1.45;color:var(--encre);margin-bottom:16px}
+.grand-avis .qui{font-size:.84rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.grand-avis .autres{margin-top:24px;padding-top:20px;border-top:1px solid var(--ligne);font-size:.9rem;color:rgba(43,27,37,.68)}
+.grand-avis .autres b{color:var(--encre)}
+.etapes{list-style:none;display:flex;flex-direction:column;margin-top:24px}
+.etapes li{padding:18px 0 18px 40px;position:relative;border-bottom:1px dashed var(--ligne);font-size:.95rem;color:rgba(43,27,37,.7)}
+.etapes li:last-child{border-bottom:none}
+.etapes li::before{content:"";position:absolute;left:8px;top:26px;width:9px;height:9px;border-radius:50%;background:var(--champagne)}
+.etapes b{display:block;color:var(--encre);font-weight:600;font-size:1rem}
 
-/* avis */
-.avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.avis{background:var(--blanc);border:1px solid var(--ligne);border-radius:4px;padding:30px 26px;text-align:center}
-.avis .stars{color:var(--champagne);letter-spacing:3px;margin-bottom:14px}
-.avis p{font-family:var(--font-display);font-style:italic;font-size:1.12rem;line-height:1.5;color:var(--encre)}
-.avis .who{margin-top:16px;font-size:.84rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(43,27,37,.55)}
-
-/* contact / devis */
+/* devis */
 .devis{background:var(--blanc);border-top:1px solid var(--ligne)}
 .devis-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
-.devis-info p{color:rgba(43,27,37,.7);margin-bottom:26px;max-width:380px}
-.devis-info .ligne{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:.96rem}
+.devis-info p{color:rgba(43,27,37,.7);margin:12px 0 26px;max-width:380px}
+.devis-info .ligne{display:flex;gap:14px;align-items:baseline;margin-bottom:13px;font-size:.95rem}
+.devis-info .k{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);width:64px;flex:none}
 .devis-info a{font-weight:700;color:var(--aubergine);text-decoration:none}
 .devis-info a:hover{color:var(--champagne)}
-form{background:var(--ivoire);border:1px solid var(--ligne);border-radius:4px;padding:36px 32px}
+form{background:var(--ivoire);border:1px solid var(--champagne);padding:36px 32px;position:relative}
+form::before{content:"";position:absolute;inset:6px;border:1px solid rgba(216,185,138,.4);pointer-events:none}
+form>*{position:relative}
 .field{margin-bottom:17px}
-.field label{display:block;font-size:.84rem;font-weight:700;letter-spacing:.03em;margin-bottom:7px}
-.field input,.field select,.field textarea{width:100%;padding:13px 15px;border:1.5px solid var(--ligne);border-radius:3px;font-family:var(--font-body);font-size:.95rem;background:var(--blanc);color:var(--encre)}
+.field label{display:block;font-size:.82rem;font-weight:700;letter-spacing:.03em;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:13px 15px;border:1px solid var(--ligne);border-radius:3px;font-family:var(--font-body);font-size:.95rem;background:var(--blanc);color:var(--encre)}
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--champagne);outline-offset:1px;border-color:transparent}
 .field textarea{resize:vertical;min-height:96px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .form-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
 form .btn{width:100%;justify-content:center}
-form .note{font-size:.78rem;color:rgba(43,27,37,.55);text-align:center;margin-top:12px}
+form .note{font-size:.78rem;color:var(--gris);text-align:center;margin-top:12px}
 
 /* footer */
-footer{background:var(--aubergine-fonce);color:rgba(250,246,239,.65);padding:46px 0 30px;font-size:.9rem}
-.foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:30px}
+footer{background:var(--aubergine-fonce);color:rgba(250,246,239,.62);padding:44px 0 28px;font-size:.9rem}
+.foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:28px}
 footer .brand{color:var(--ivoire)}
 footer .brand small{color:var(--champagne)}
-footer a{color:rgba(250,246,239,.65);text-decoration:none}
+footer a{color:rgba(250,246,239,.62);text-decoration:none}
 footer a:hover{color:var(--ivoire)}
-.foot-legal{border-top:1px solid rgba(250,246,239,.14);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.78rem;color:rgba(250,246,239,.4)}
+.foot-legal{border-top:1px solid rgba(250,246,239,.13);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.76rem;color:rgba(250,246,239,.38)}
 
 /* reveal */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
-  .btn,.presta{transition:none}
+  .btn{transition:none}
 }
 
 /* responsive */
-@media (max-width:940px){
-  .prestas{grid-template-columns:1fr 1fr}
-  .menus,.avis-grid,.etapes{grid-template-columns:1fr}
-  .galerie-grid{grid-template-columns:1fr 1fr}
-  .galerie-grid figure:nth-child(1){grid-row:auto;aspect-ratio:4/3}
-  .devis-grid{grid-template-columns:1fr}
+@media (max-width:920px){
+  .hero-grid,.saison-grid,.prestas,.deux,.devis-grid{grid-template-columns:1fr}
+  .coulisses-grid figure:nth-child(n){grid-column:span 12;aspect-ratio:16/10}
+  .logistique{grid-template-columns:1fr}
+  .menus{grid-template-columns:1fr}
   .form-row3{grid-template-columns:1fr}
+  .hero-photo{border-radius:4px 60px 4px 4px}
 }
 @media (max-width:640px){
-  .nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:var(--ivoire);flex-direction:column;gap:0;border-bottom:1px solid var(--ligne);padding:8px 0;align-items:stretch;text-align:center}
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--ivoire);flex-direction:column;gap:0;border-bottom:1px solid var(--ligne);padding:8px 0;align-items:stretch;text-align:center}
   .nav-links.open{display:flex}
   .nav-links a{display:block;padding:14px 24px}
   .nav-links .nav-cta{margin:10px 24px;border-radius:999px}
   .burger{display:block}
-  .prestas,.galerie-grid{grid-template-columns:1fr}
+  section{padding:58px 0}
+  .hero{padding:46px 0 0}
   .form-row{grid-template-columns:1fr}
-  section{padding:60px 0}
-  .hero{padding:50px 0 60px}
-  .hero-photo{border-radius:4px 60px 4px 60px}
 }
 </style>
 </head>
 <body>
+<a href="#saison" class="skip">Aller au contenu</a>
 
 <header>
   <div class="container nav">
     <a href="#" class="brand">Maison Berthelot<small>Traiteur · Troyes</small></a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="#saison">En cuisine</a></li>
       <li><a href="#prestations">Prestations</a></li>
-      <li><a href="#carte">Nos formules</a></li>
-      <li><a href="#galerie">Galerie</a></li>
-      <li><a href="#avis">Avis</a></li>
+      <li><a href="#formules">Formules</a></li>
+      <li><a href="#coulisses">Coulisses</a></li>
       <li><a href="#devis" class="nav-cta">Demander un devis</a></li>
     </ul>
-    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <section class="hero">
   <div class="container">
-    <span class="sur">Traiteur événementiel — Aube &amp; Marne</span>
-    <h1>Vos plus beaux moments méritent une <em>belle table</em>.</h1>
-    <p class="lead">Mariages, réceptions, événements d'entreprise : une cuisine faite maison, des produits de la région, et un service qui vous laisse profiter de vos invités.</p>
-    <div class="hero-ctas">
-      <a href="#devis" class="btn btn-aubergine">Demander un devis</a>
-      <a href="#carte" class="btn btn-ligne">Découvrir nos formules</a>
+    <div class="hero-grid">
+      <div>
+        <span class="sur">Traiteur événementiel — Aube &amp; Marne</span>
+        <h1>Il y a des repas qu'on n'a pas le droit <em>de rater.</em></h1>
+        <p class="lead">Mariages, réceptions, tables d'entreprise : une cuisine de saison faite dans notre laboratoire de Troyes, des produits de l'Aube, et une équipe qui a compris qu'un traiteur, ça se juge une seule fois.</p>
+        <div class="hero-ctas">
+          <a href="#devis" class="btn btn-aubergine">Parler de votre événement</a>
+          <a href="#saison" class="lien">Voir ce qui sort de cuisine</a>
+        </div>
+      </div>
+      <figure class="hero-photo reveal">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1000&q=80" alt="Table de réception dressée en extérieur">
+      </figure>
     </div>
-    <div class="hero-photo reveal">
-      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1400&q=80" alt="Table de réception dressée" loading="eager">
+    <div class="hero-bandeau reveal">
+      <span><b>Depuis 2014</b> — fondée par Claire &amp; Antoine Berthelot</span>
+      <span><b>Un seul mariage par week-end</b> — c'est une règle, pas un slogan</span>
+      <span><b>Champagnes de vignerons</b> — Côte des Bar, en direct</span>
+    </div>
+  </div>
+</section>
+
+<section class="saison" id="saison">
+  <div class="container saison-grid">
+    <div class="saison-intro reveal">
+      <span class="kicker">En cuisine cet été</span>
+      <h2>La carte suit les saisons. <em>Pas l'inverse.</em></h2>
+      <p>Pas de carte figée à l'année : on compose avec ce que donnent <b>les maraîchers de Saint-Parres-aux-Tertres et les volailles de la vallée de la Seine</b>, et le menu s'écrit avec vous à partir de là.</p>
+      <p>Ci-contre, un exemple servi en juin dernier pour un mariage de 120 couverts — pour vous donner le ton, pas pour vous l'imposer.</p>
+    </div>
+    <div class="menu-carte reveal">
+      <div class="mc-titre">— Menu de juin, servi à Fouchères —</div>
+      <div class="plat">
+        <h4>Tartare de truite de l'Aube</h4>
+        <p>agrumes, huile de verveine du jardin</p>
+      </div>
+      <div class="div"></div>
+      <div class="plat">
+        <h4>Suprême de volaille fermière</h4>
+        <p>morilles, blanc de Champagne, légumes du moment</p>
+      </div>
+      <div class="div"></div>
+      <div class="plat">
+        <h4>Le dessert monté sur place</h4>
+        <p>fraises de pays, crème diplomate vanille</p>
+      </div>
+      <p class="mc-note">Accord champagne : vigneron indépendant de la Côte des Bar, servi au verre.</p>
     </div>
   </div>
 </section>
@@ -207,50 +280,48 @@ footer a:hover{color:var(--ivoire)}
 <section id="prestations">
   <div class="container">
     <div class="section-head reveal">
-      <div class="orne"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l1.8 5.2L14 7l-5.2 1.8L7 14 5.2 8.8 0 7l5.2-1.8z"/></svg></div>
-      <h2>Chaque événement a <em>sa</em> table</h2>
-      <p>Du cocktail de 30 personnes au mariage de 200 convives, nous composons une prestation à votre image et à votre budget.</p>
+      <span class="kicker">Prestations</span>
+      <h2>Le mariage d'abord. <em>Le reste ensuite.</em></h2>
     </div>
     <div class="prestas">
-      <div class="presta reveal">
-        <div class="pict">💍</div>
-        <h3>Mariages</h3>
-        <p>Du vin d'honneur à la pièce montée. Dégustation offerte, menu composé avec vous.</p>
+      <div class="presta-mariage reveal">
+        <div>
+          <h3>Mariages</h3>
+          <p>Du vin d'honneur à la pièce montée, avec <b>une dégustation offerte</b> pour valider chaque plat avant le grand jour — et le droit de tout changer après.</p>
+          <p class="regle">« On ne prend qu'un mariage par week-end. Le vôtre n'aura pas à partager la brigade avec un autre. »</p>
+          <p>Compter 4 à 12 mois d'avance selon la saison ; les samedis de juin partent les premiers.</p>
+        </div>
+        <a href="#devis" class="lien" style="color:var(--champagne-clair);border-color:var(--champagne);margin-top:14px;align-self:flex-start">Vérifier une date →</a>
       </div>
-      <div class="presta reveal">
-        <div class="pict">🥂</div>
-        <h3>Cocktails &amp; réceptions</h3>
-        <p>Pièces salées et sucrées faites maison, service et art de la table inclus.</p>
-      </div>
-      <div class="presta reveal">
-        <div class="pict">🏢</div>
-        <h3>Entreprises</h3>
-        <p>Plateaux repas, séminaires, vœux, inaugurations. Facturation simple, livraison ponctuelle.</p>
-      </div>
-      <div class="presta reveal">
-        <div class="pict">🎂</div>
-        <h3>Fêtes de famille</h3>
-        <p>Baptêmes, anniversaires, communions. Buffets généreux, formules tout compris.</p>
+      <div class="presta-cols">
+        <div class="presta-petit reveal">
+          <h3>Entreprises</h3>
+          <p>Plateaux repas, cocktails de vœux, séminaires. Facture unique, livraison à l'heure dite — les choses simples faites simplement.</p>
+        </div>
+        <div class="presta-petit reveal">
+          <h3>Fêtes de famille</h3>
+          <p>Baptêmes, anniversaires, communions. Buffets généreux dès 25 personnes, service en option.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="carte" id="carte">
+<section class="carte" id="formules">
   <div class="container">
     <div class="section-head reveal">
-      <div class="orne" style="color:var(--champagne)"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l1.8 5.2L14 7l-5.2 1.8L7 14 5.2 8.8 0 7l5.2-1.8z"/></svg></div>
-      <h2>Nos formules</h2>
-      <p>Des points de départ, jamais des cases : chaque menu s'ajuste à vos envies, vos produits favoris et votre budget.</p>
+      <span class="kicker">Formules</span>
+      <h2>Trois points de départ, <em>jamais des cases</em></h2>
+      <p>Les prix s'entendent par personne, à partir de — parce qu'un buffet pour 30 dans une salle des fêtes et un dîner pour 150 sous chapiteau ne se chiffrent pas pareil, et qu'on préfère vous le dire.</p>
     </div>
     <div class="menus">
       <div class="menu reveal">
         <h3>Cocktail</h3>
         <div class="prix">18 €<small> / pers.</small></div>
         <ul>
-          <li>12 pièces salées &amp; sucrées par personne</li>
-          <li>Verrines, canapés, mignardises maison</li>
-          <li>Art de la table &amp; nappage inclus</li>
+          <li>12 pièces salées et sucrées, faites main</li>
+          <li>Verrines et canapés du moment</li>
+          <li>Nappage et art de la table compris</li>
           <li>Livraison et installation</li>
         </ul>
       </div>
@@ -262,104 +333,83 @@ footer a:hover{color:var(--ivoire)}
           <li>Cocktail d'accueil 6 pièces</li>
           <li>Entrée, plat, dessert servis à table</li>
           <li>Produits de saison, de l'Aube en priorité</li>
-          <li>Service en salle &amp; maître d'hôtel</li>
+          <li>Maître d'hôtel et service en salle</li>
         </ul>
       </div>
       <div class="menu reveal">
         <h3>Prestige</h3>
         <div class="prix">68 €<small> / pers.</small></div>
         <ul>
-          <li>Cocktail 10 pièces &amp; animations culinaires</li>
+          <li>Cocktail 10 pièces, ateliers culinaires</li>
           <li>Menu gastronomique 4 services</li>
-          <li>Accords mets &amp; champagne de vignerons aubois</li>
+          <li>Accords champagnes de vignerons aubois</li>
           <li>Coordination complète de la réception</li>
         </ul>
       </div>
     </div>
-    <p class="note">Tarifs indicatifs à partir de — devis personnalisé gratuit sous 48 h, dégustation offerte pour les mariages.</p>
+    <p class="note">Le devis détaille tout, ligne par ligne : personnel, vaisselle, kilomètres. Pas de « frais divers » découverts après signature — c'est une promesse qu'on peut mettre par écrit, alors on le fait.</p>
   </div>
 </section>
 
-<section id="galerie">
+<section id="coulisses">
   <div class="container">
     <div class="section-head reveal">
-      <div class="orne"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l1.8 5.2L14 7l-5.2 1.8L7 14 5.2 8.8 0 7l5.2-1.8z"/></svg></div>
-      <h2>Le goût, <em>et le coup d'œil</em></h2>
-      <p>Un aperçu de nos tables et de nos assiettes — parce qu'on mange d'abord avec les yeux.</p>
+      <span class="kicker">Coulisses</span>
+      <h2>Le goût, <em>et la logistique derrière</em></h2>
+      <p>Un traiteur, c'est une cuisine — et un déménagement millimétré. Les deux se voient ici.</p>
     </div>
-    <div class="galerie-grid">
+    <div class="coulisses-grid">
       <figure class="reveal">
         <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Assiette gastronomique dressée" loading="lazy">
-        <figcaption>Menu Prestige — plat signature</figcaption>
+        <figcaption>Dressage — menu Prestige</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=900&q=80" alt="Plateau de canapés et pièces cocktail" loading="lazy">
-        <figcaption>Cocktail — pièces maison</figcaption>
+        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=1100&q=80" alt="Chef en cuisine au moment du service" loading="lazy">
+        <figcaption>Le coup de feu, en direct sur site</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=900&q=80" alt="Chef en cuisine" loading="lazy">
-        <figcaption>En cuisine — service en direct</figcaption>
+        <img src="https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?w=1100&q=80" alt="Table de mariage dressée" loading="lazy">
+        <figcaption>Mariage — domaine près de Bar-sur-Seine</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?w=900&q=80" alt="Table de mariage décorée" loading="lazy">
-        <figcaption>Mariage — domaine de l'Aube</figcaption>
-      </figure>
-      <figure class="reveal">
-        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=900&q=80" alt="Plat raffiné aux produits de saison" loading="lazy">
-        <figcaption>Produits de saison</figcaption>
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=900&q=80" alt="Pièces cocktail faites main" loading="lazy">
+        <figcaption>Pièces cocktail, faites main au laboratoire</figcaption>
       </figure>
     </div>
-  </div>
-</section>
-
-<section style="padding-top:20px">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="orne"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l1.8 5.2L14 7l-5.2 1.8L7 14 5.2 8.8 0 7l5.2-1.8z"/></svg></div>
-      <h2>Comment ça se passe</h2>
-    </div>
-    <div class="etapes">
-      <div class="etape reveal">
-        <span class="num">un</span>
-        <h3>On échange</h3>
-        <p>Votre événement, vos envies, votre budget. Par téléphone ou autour d'un café — devis détaillé sous 48 h.</p>
+    <div class="logistique">
+      <div class="log-item reveal">
+        <h3>Laboratoire à Troyes</h3>
+        <p>Cuisine professionnelle aux normes, contrôlée — pas une cuisine de maison. La chaîne du froid est tenue du laboratoire à votre table, camion frigorifique compris.</p>
       </div>
-      <div class="etape reveal">
-        <span class="num">deux</span>
-        <h3>Vous goûtez</h3>
-        <p>Dégustation offerte pour les mariages : vous validez chaque plat avant le grand jour. Ajustements illimités.</p>
+      <div class="log-item reveal">
+        <h3>Monté sur place</h3>
+        <p>Les desserts et pièces fragiles voyagent en éléments et se montent chez vous. Un entremets qui a fait 40 km tout monté, ça se voit — donc on ne le fait pas.</p>
       </div>
-      <div class="etape reveal">
-        <span class="num">trois</span>
-        <h3>Vous profitez</h3>
-        <p>Le jour J, notre équipe gère tout : cuisine, service, coordination. Vous n'avez qu'à lever votre verre.</p>
+      <div class="log-item reveal">
+        <h3>Repérage inclus</h3>
+        <p>Pour les mariages et grandes tablées, on visite le lieu avant : accès, électricité, plan de salle. Les mauvaises surprises se règlent en amont, pas le jour J.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="avis" style="padding-top:0">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="orne"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l1.8 5.2L14 7l-5.2 1.8L7 14 5.2 8.8 0 7l5.2-1.8z"/></svg></div>
-      <h2>Ils ont trinqué <em>avec nous</em></h2>
+<section style="padding-top:0">
+  <div class="container deux">
+    <div class="grand-avis reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Six mois après, nos invités parlent encore du repas. Claire nous a même refait la sauce du plat principal après la dégustation — parce que je la trouvais trop discrète. »</blockquote>
+      <p class="qui">Julie &amp; Maxime — mariage, 140 convives</p>
+      <p class="autres">Note Google : <b>4,9/5</b>. Ce qui revient dans les avis : la <b>dégustation qui rassure</b>, le <b>service discret</b>, et les <b>quantités justes</b> — généreuses sans gâchis.</p>
     </div>
-    <div class="avis-grid">
-      <div class="avis reveal">
-        <div class="stars">★★★★★</div>
-        <p>« Notre mariage était parfait. Les invités parlent encore du repas six mois après — merci pour tout. »</p>
-        <div class="who">Julie &amp; Maxime — mariage, 140 convives</div>
-      </div>
-      <div class="avis reveal">
-        <div class="stars">★★★★★</div>
-        <p>« Prestation irréprochable pour nos vœux d'entreprise. Ponctualité, qualité, discrétion du service. »</p>
-        <div class="who">Direction — société troyenne, 80 pers.</div>
-      </div>
-      <div class="avis reveal">
-        <div class="stars">★★★★★</div>
-        <p>« Un buffet magnifique et généreux pour les 80 ans de maman. Toute la famille était conquise. »</p>
-        <div class="who">Françoise D. — fête de famille</div>
-      </div>
+    <div class="reveal">
+      <span class="kicker">Comment ça se passe</span>
+      <h2>De l'appel au dernier café</h2>
+      <ul class="etapes">
+        <li><b>On échange</b>Votre événement, le lieu, le budget par personne. Devis détaillé sous 48 h — ligne par ligne.</li>
+        <li><b>Vous goûtez</b>Dégustation offerte pour les mariages, chez nous, autour d'une vraie table. On ajuste jusqu'à ce que ce soit exactement ça.</li>
+        <li><b>On repère le lieu</b>Accès, matériel, plan de service. Vous n'avez rien à coordonner.</li>
+        <li><b>Le jour J</b>La brigade arrive, sert, range et laisse la cuisine du lieu propre. Vous, vous êtes à table.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -367,14 +417,14 @@ footer a:hover{color:var(--ivoire)}
 <section class="devis" id="devis">
   <div class="container devis-grid">
     <div class="devis-info reveal">
-      <div class="orne" style="justify-content:flex-start"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l1.8 5.2L14 7l-5.2 1.8L7 14 5.2 8.8 0 7l5.2-1.8z"/></svg></div>
-      <h2>Parlons de votre événement</h2>
-      <p>Racontez-nous votre projet en quelques lignes — vous recevez un devis personnalisé sous 48 h, sans engagement.</p>
-      <div class="ligne">📞 <a href="tel:+33325000000">03 25 00 00 00</a></div>
-      <div class="ligne">✉️ <a href="mailto:contact@maison-berthelot.fr">contact@maison-berthelot.fr</a></div>
-      <div class="ligne">📍 <span style="color:rgba(43,27,37,.65)">Troyes — interventions Aube &amp; Marne</span></div>
+      <span class="kicker">Votre événement</span>
+      <h2>Parlons dates et convives</h2>
+      <p>Trois infos suffisent pour démarrer : la date envisagée, le nombre de convives, le type d'événement. Réponse sous 48 h — et si la date est déjà prise, on vous le dit tout de suite plutôt que de vous faire espérer.</p>
+      <div class="ligne"><span class="k">Tél.</span><a href="tel:+33325000000">03 25 00 00 00</a></div>
+      <div class="ligne"><span class="k">Écrire</span><a href="mailto:contact@maison-berthelot.fr">contact@maison-berthelot.fr</a></div>
+      <div class="ligne"><span class="k">Labo</span><span style="color:rgba(43,27,37,.65)">Troyes — dégustations sur rendez-vous</span></div>
     </div>
-    <form class="reveal" action="#" method="POST" onsubmit="event.preventDefault();this.innerHTML='<p style=\'text-align:center;padding:40px 10px;font-weight:600\'>✓ Demande envoyée. Nous revenons vers vous sous 48h avec un devis personnalisé.</p>'">
+    <form class="reveal" id="devisForm">
       <div class="form-row">
         <div class="field">
           <label for="nom">Votre nom</label>
@@ -387,7 +437,7 @@ footer a:hover{color:var(--ivoire)}
       </div>
       <div class="form-row3">
         <div class="field">
-          <label for="type">Type d'événement</label>
+          <label for="type">Événement</label>
           <select id="type" name="type">
             <option>Mariage</option>
             <option>Cocktail / réception</option>
@@ -401,15 +451,15 @@ footer a:hover{color:var(--ivoire)}
           <input type="date" id="date" name="date">
         </div>
         <div class="field">
-          <label for="convives">Nombre de convives</label>
+          <label for="convives">Convives</label>
           <input type="number" id="convives" name="convives" placeholder="80" min="1">
         </div>
       </div>
       <div class="field">
-        <label for="msg">Votre projet en quelques mots</label>
-        <textarea id="msg" name="message" placeholder="Ex. : mariage en septembre dans un domaine près de Bar-sur-Seine, environ 120 invités, envie de produits locaux…"></textarea>
+        <label for="msg">Le projet en quelques mots</label>
+        <textarea id="msg" name="message" placeholder="Ex. : mariage en septembre dans un domaine près de Bar-sur-Seine, 120 invités, envie de produits locaux et d'un buffet de desserts…"></textarea>
       </div>
-      <button type="submit" class="btn btn-aubergine">Recevoir mon devis personnalisé</button>
+      <button type="submit" class="btn btn-aubergine">Recevoir mon devis détaillé</button>
       <p class="note">Réponse sous 48 h. Dégustation offerte pour les mariages.</p>
     </form>
   </div>
@@ -420,35 +470,43 @@ footer a:hover{color:var(--ivoire)}
     <div class="foot-grid">
       <div>
         <a href="#" class="brand">Maison Berthelot<small>Traiteur · Troyes</small></a>
-        <p style="max-width:290px;margin-top:12px">Traiteur événementiel — cuisine maison et produits de l'Aube, pour vos mariages, réceptions et événements d'entreprise.</p>
+        <p style="max-width:300px;margin-top:12px">Traiteur événementiel fondé en 2014 — cuisine de saison, produits de l'Aube, champagnes de la Côte des Bar. Mariages, réceptions, entreprises.</p>
       </div>
       <div>
-        <p style="font-weight:700;color:var(--ivoire);margin-bottom:10px">Navigation</p>
+        <p style="font-weight:700;color:var(--ivoire);margin-bottom:10px">Voir</p>
+        <p><a href="#saison">En cuisine</a></p>
         <p><a href="#prestations">Prestations</a></p>
-        <p><a href="#carte">Nos formules</a></p>
-        <p><a href="#galerie">Galerie</a></p>
-        <p><a href="#devis">Devis</a></p>
+        <p><a href="#formules">Formules</a></p>
+        <p><a href="#coulisses">Coulisses</a></p>
       </div>
       <div>
-        <p style="font-weight:700;color:var(--ivoire);margin-bottom:10px">Contact</p>
+        <p style="font-weight:700;color:var(--ivoire);margin-bottom:10px">Joindre</p>
         <p><a href="tel:+33325000000">03 25 00 00 00</a></p>
         <p><a href="mailto:contact@maison-berthelot.fr">contact@maison-berthelot.fr</a></p>
         <p>Troyes — Aube &amp; Marne</p>
       </div>
     </div>
     <div class="foot-legal">
-      <span>© 2026 Maison Berthelot — SIRET 000 000 000 00000</span>
-      <span>Site réalisé par <a href="#" style="color:var(--champagne)">Studio Auvent</a></span>
+      <span>© 2026 Maison Berthelot — Démonstration : entreprise fictive, savoir-faire réel</span>
+      <span>Site réalisé par <a href="https://studio-auvent.fr" style="color:var(--champagne)">Studio Auvent</a></span>
     </div>
   </div>
 </footer>
 
 <script>
 const burger=document.getElementById('burger'),links=document.getElementById('navLinks');
-burger.addEventListener('click',()=>links.classList.toggle('open'));
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+burger.addEventListener('click',()=>{
+  const open=links.classList.toggle('open');
+  burger.setAttribute('aria-expanded',open?'true':'false');
+});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// formulaire de démonstration
+document.getElementById('devisForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  e.target.innerHTML='<p style="text-align:center;padding:40px 10px;font-weight:600">Demande bien reçue — réponse sous 48 h avec un devis ligne par ligne.</p>';
+});
 </script>
 </body>
 </html>
