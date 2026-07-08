@@ -64,7 +64,7 @@ h1 em{font-style:italic}
 .lien{font-weight:700;color:var(--aubergine);text-decoration:none;border-bottom:1.5px solid var(--champagne);padding-bottom:2px;font-size:.94rem}
 .lien:hover{color:var(--champagne)}
 .hero-photo{aspect-ratio:4/4.5;overflow:hidden;border-radius:4px 90px 4px 4px;box-shadow:0 24px 60px rgba(58,31,48,.22)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo img{width:100%;height:112%;object-fit:cover;display:block;will-change:transform}
 .hero-bandeau{margin-top:52px;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:20px 0;display:flex;gap:14px 44px;flex-wrap:wrap;font-size:.88rem;color:var(--gris)}
 .hero-bandeau b{color:var(--encre);font-weight:600}
 
@@ -507,6 +507,19 @@ document.getElementById('devisForm').addEventListener('submit',e=>{
   e.preventDefault();
   e.target.innerHTML='<p style="text-align:center;padding:40px 10px;font-weight:600">Demande bien reçue — réponse sous 48 h avec un devis ligne par ligne.</p>';
 });
+// parallaxe douce sur la photo du hero
+const photoHero=document.querySelector('.hero-photo img');
+if(photoHero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let att=false;
+  addEventListener('scroll',()=>{
+    if(att)return;att=true;
+    requestAnimationFrame(()=>{
+      att=false;
+      const y=Math.min(scrollY,900);
+      photoHero.style.transform=`translateY(${-y*.05}px)`;
+    });
+  },{passive:true});
+}
 </script>
 </body>
 </html>
